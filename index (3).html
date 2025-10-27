@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Alejandro Ramírez - Médico General y Preventivo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #87CEEB 0%, #2E8B57 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo::before {
+            content: "✚";
+            background: white;
+            color: #2E8B57;
+            padding: 5px 8px;
+            border-radius: 50%;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        .nav-menu a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .mobile-menu span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(135, 206, 235, 0.8), rgba(46, 139, 87, 0.8)), 
+                        url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2MDAiIHZpZXdCb3g9IjAgMCAxMjAwIDYwMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iNjAwIiBmaWxsPSIjRjVGNUY1Ii8+CjxjaXJjbGUgY3g9IjMwMCIgY3k9IjIwMCIgcj0iNTAiIGZpbGw9IiM4N0NFRUICI8+CjxyZWN0IHg9IjUwMCIgeT0iMTUwIiB3aWR0aD0iNDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjMkU4QjU3Ii8+CjxyZWN0IHg9IjUyMCIgeT0iMTcwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjMkU4QjU3Ii8+Cjx0ZXh0IHg9IjYwMCIgeT0iMzAwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiMzMzMiPkNvbnN1bHRvcmlvIE3DqWRpY288L3RleHQ+Cjwvc3ZnPgo=');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .cta-button {
+            background: #2E8B57;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(46, 139, 87, 0.3);
+        }
+
+        .cta-button:hover {
+            background: #228B22;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(46, 139, 87, 0.4);
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 0;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: 2rem;
+            padding-right: 2rem;
+        }
+
+        .section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2E8B57;
+            position: relative;
+        }
+
+        .section h2::after {
+            content: '';
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(to right, #87CEEB, #2E8B57);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .doctor-photo {
+            width: 100%;
+            max-width: 300px;
+            height: 400px;
+            background: linear-gradient(135deg, #87CEEB, #2E8B57);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        /* Services Section */
+        .services {
+            background: #f8f9fa;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card h3 {
+            color: #2E8B57;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .testimonial {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            border-left: 4px solid #87CEEB;
+        }
+
+        .testimonial p {
+            font-style: italic;
+            margin-bottom: 1rem;
+            color: #555;
+        }
+
+        .testimonial .author {
+            color: #2E8B57;
+            font-weight: bold;
+        }
+
+        /* Blog Section */
+        .blog {
+            background: #f8f9fa;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .blog-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .blog-image {
+            height: 200px;
+            background: linear-gradient(135deg, #87CEEB, #2E8B57);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        .blog-content {
+            padding: 1.5rem;
+        }
+
+        .blog-content h3 {
+            color: #2E8B57;
+            margin-bottom: 1rem;
+        }
+
+        .blog-content p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #87CEEB;
+        }
+
+        .contact-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .contact-info h3 {
+            color: #2E8B57;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info p {
+            margin-bottom: 1rem;
+            color: #555;
+        }
+
+        .whatsapp-button {
+            background: #25D366;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 1rem;
+            transition: background 0.3s;
+        }
+
+        .whatsapp-button:hover {
+            background: #1da851;
+        }
+
+        .map {
+            height: 300px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            margin-top: 2rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #2E8B57 0%, #87CEEB 100%);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .social-links {
+            margin: 2rem 0;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 1rem;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .social-links a:hover {
+            opacity: 0.7;
+        }
+
+        .disclaimer {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .section h2 {
+                font-size: 2rem;
+            }
+
+            .services-grid,
+            .blog-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section {
+            animation: fadeInUp 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">Dr. Alejandro Ramírez – Médico General y Preventivo</div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#sobre-mi">Sobre mí</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#testimonios">Testimonios</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+                <div class="mobile-menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Tu salud es mi prioridad</h1>
+            <p>Atención médica personalizada, confiable y cercana.</p>
+            <a href="#contacto" class="cta-button">Agendar cita</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="sobre-mi" class="section">
+        <h2>Sobre mí</h2>
+        <div class="about-content">
+            <div class="doctor-photo">
+                <div>
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">👨‍⚕️</div>
+                    <div>Dr. Alejandro Ramírez</div>
+                    <div style="font-size: 0.9rem; opacity: 0.8;">Médico General</div>
+                </div>
+            </div>
+            <div class="about-text">
+                <p>Soy el Dr. Alejandro Ramírez, médico general con más de 12 años de experiencia en el cuidado de la salud familiar. Me gradué en la Universidad Nacional de Salud en 2010 y desde entonces me he dedicado a la prevención, el diagnóstico temprano y la atención personalizada.</p>
+                <p>Mi objetivo es acompañarte en cada etapa de tu vida, promoviendo hábitos saludables y brindando un servicio humano y profesional. Creo firmemente que la medicina preventiva es la clave para una vida plena y saludable.</p>
+                <p>Mi compromiso es ofrecerte la mejor atención médica, combinando conocimiento científico actualizado con un trato cálido y personalizado que te haga sentir cómodo y confiado en cada consulta.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicios" class="section services">
+        <h2>Servicios médicos</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>✅ Consultas generales y chequeos preventivos</h3>
+                <p>Evaluación integral de tu estado de salud con exámenes de rutina, detección temprana de enfermedades y plan de seguimiento personalizado para mantener tu bienestar óptimo.</p>
+            </div>
+            <div class="service-card">
+                <h3>✅ Control de enfermedades crónicas</h3>
+                <p>Manejo especializado de diabetes, hipertensión y colesterol alto. Seguimiento continuo, ajuste de medicamentos y educación para el autocontrol de tu condición.</p>
+            </div>
+            <div class="service-card">
+                <h3>✅ Atención pediátrica y control de crecimiento</h3>
+                <p>Cuidado médico integral para niños desde recién nacidos hasta adolescentes. Control de vacunas, seguimiento del desarrollo y orientación a padres.</p>
+            </div>
+            <div class="service-card">
+                <h3>✅ Orientación en nutrición y hábitos saludables</h3>
+                <p>Asesoría personalizada para mejorar tu alimentación, crear rutinas de ejercicio adecuadas y adoptar un estilo de vida que promueva tu salud a largo plazo.</p>
+            </div>
+            <div class="service-card">
+                <h3>✅ Certificados médicos laborales y deportivos</h3>
+                <p>Expedición de certificados médicos para actividades laborales, deportivas y académicas. Evaluación completa para garantizar tu aptitud física.</p>
+            </div>
+            <div class="service-card">
+                <h3>✅ Atención domiciliaria bajo cita previa</h3>
+                <p>Servicio médico en la comodidad de tu hogar para pacientes que requieren atención especial o tienen dificultades para trasladarse al consultorio.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonios" class="section">
+        <h2>Testimonios</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial">
+                <p>"El Dr. Ramírez es un profesional muy humano, me sentí escuchada y bien atendida. Su paciencia para explicar todo detalladamente me tranquilizó mucho."</p>
+                <div class="author">– María G.</div>
+            </div>
+            <div class="testimonial">
+                <p>"Gracias al Dr. Alejandro ahora tengo mi presión bajo control y sigo un plan de vida más saludable. Su seguimiento constante ha sido fundamental."</p>
+                <div class="author">– Juan P.</div>
+            </div>
+            <div class="testimonial">
+                <p>"Excelente atención, puntualidad y dedicación. Mi familia y yo confiamos plenamente en su criterio médico y su calidez humana."</p>
+                <div class="author">– Carolina L.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="section blog">
+        <h2>Blog</h2>
+        <div class="blog-grid">
+            <div class="blog-card">
+                <div class="blog-image">🥗 Imagen: Alimentación saludable</div>
+                <div class="blog-content">
+                    <h3>5 consejos para mejorar tu alimentación diaria</h3>
+                    <p>Descubre cómo pequeños cambios en tu dieta pueden generar grandes beneficios para tu salud. Aprende a incorporar más nutrientes esenciales en tus comidas diarias de manera práctica y deliciosa.</p>
+                </div>
+            </div>
+            <div class="blog-card">
+                <div class="blog-image">❤️ Imagen: Control de presión arterial</div>
+                <div class="blog-content">
+                    <h3>Cómo prevenir la hipertensión desde casa</h3>
+                    <p>La hipertensión es una condición silenciosa pero tratable. Conoce las estrategias más efectivas para mantener tu presión arterial en niveles saludables a través de hábitos simples.</p>
+                </div>
+            </div>
+            <div class="blog-card">
+                <div class="blog-image">🔍 Imagen: Examen médico</div>
+                <div class="blog-content">
+                    <h3>Chequeos médicos anuales: por qué son tan importantes</h3>
+                    <p>La prevención es la mejor medicina. Entiende la importancia de los controles médicos regulares y cómo pueden ayudarte a detectar y prevenir problemas de salud antes de que se agraven.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="section">
+        <h2>Contacto</h2>
+        <div class="contact-content">
+            <div>
+                <form class="contact-form">
+                    <input type="text" placeholder="Nombre completo" required>
+                    <input type="email" placeholder="Correo electrónico" required>
+                    <input type="tel" placeholder="Teléfono" required>
+                    <textarea placeholder="Mensaje o motivo de consulta" required></textarea>
+                    <button type="submit" class="cta-button">Enviar mensaje</button>
+                </form>
+            </div>
+            <div class="contact-info">
+                <h3>Información de contacto</h3>
+                <p><strong>📍 Dirección:</strong><br>Calle 45 #12-30, Bogotá, Colombia</p>
+                <p><strong>📞 Teléfono:</strong><br>(+57) 320 456 7890</p>
+                <p><strong>✉️ Correo:</strong><br>contacto@dralejandroramirez.com</p>
+                <p><strong>🕐 Horarios de atención:</strong><br>
+                Lunes a Viernes: 8:00 AM - 6:00 PM<br>
+                Sábados: 8:00 AM - 2:00 PM</p>
+                <a href="https://wa.me/573204567890" class="whatsapp-button">💬 Citas por WhatsApp</a>
+            </div>
+        </div>
+        <div class="map">
+            🗺️ Mapa de ubicación del consultorio<br>
+            <small>(Ubicación ficticia para demostración)</small>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="social-links">
+            <a href="#">📘 Facebook</a>
+            <a href="#">📷 Instagram</a>
+            <a href="#">💬 WhatsApp</a>
+        </div>
+        <p>&copy; 2025 Dr. Alejandro Ramírez – Todos los derechos reservados</p>
+        <p class="disclaimer">Este sitio web es una representación ficticia con fines de demostración.</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('¡Gracias por tu mensaje! Te contactaremos pronto para agendar tu cita.');
+            this.reset();
+        });
+
+        // Mobile menu toggle (basic functionality)
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            const navMenu = document.querySelector('.nav-menu');
+            navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.service-card, .testimonial, .blog-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
